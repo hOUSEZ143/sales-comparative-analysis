@@ -19,9 +19,3 @@ SELECT period,
 FROM sales
 GROUP BY period, bucket
 ORDER BY period, bucket;
-
--- 4. Сравнение среднего чека: до vs после (оконная функция)
-SELECT period,
-       ROUND(AVG(amount) OVER (PARTITION BY period), 2) AS avg_check
-FROM sales
-LIMIT 4;
